@@ -1,10 +1,9 @@
-
 import os
 import requests
 
 API_KEY = os.environ["ROBLOX_API_KEY"].strip()
 GROUP_ID = "1054063204"
-TARGET_ROLE = "[CM] Community Member"
+TARGET_ROLE = "[WR] Warrior"
 
 BASE_URL = f"https://apis.roblox.com/cloud/v2/groups/{GROUP_ID}"
 
@@ -36,7 +35,7 @@ def api_request(method, url, **kwargs):
 
 
 def get_target_role():
-    print("Searching for Community Member role...")
+    print(f"Searching for {TARGET_ROLE} role...")
     page_token = None
     available = []
 
@@ -83,6 +82,7 @@ def rank_members():
     assigned = 0
 
     print(f"Checking group {GROUP_ID}...")
+    print(f"Target role: {TARGET_ROLE}")
     print(f"Dry run: {DRY_RUN}")
 
     while True:
@@ -126,7 +126,9 @@ def rank_members():
                 continue
 
             if DRY_RUN:
-                print(f"[DRY RUN] Would rank {user}")
+                print(
+                    f"[DRY RUN] Would rank {user} to {TARGET_ROLE}"
+                )
             else:
                 assign_url = (
                     "https://apis.roblox.com/cloud/v2/"
@@ -139,7 +141,9 @@ def rank_members():
                     json={"role": role_path}
                 )
 
-                print(f"SUCCESS: Ranked {user}")
+                print(
+                    f"SUCCESS: Ranked {user} to {TARGET_ROLE}"
+                )
 
             assigned += 1
 
@@ -154,7 +158,7 @@ def rank_members():
         if not page_token:
             break
 
-    print("Finished checking community members.")
+    print(f"Finished checking members for {TARGET_ROLE}.")
     print(f"Members checked: {checked}")
     print(f"Eligible members: {assigned}")
 
